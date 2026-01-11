@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditación Profunda - Coherencia Vascular</title>
+    <style>
+        :root {
+            --bg-color: #05070a;
+            --accent-color: #4facfe;
+            --text-color: #b0c4de;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI Light', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            width: 80%;
+            max-width: 700px;
+        }
+
+        /* El círculo representa la coherencia cardíaca */
+        .aura {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79,172,254,0.2) 0%, rgba(0,0,0,0) 70%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            filter: blur(2px);
+            box-shadow: 0 0 60px 20px rgba(79, 172, 254, 0.4);
+            opacity: 0.8;
+        }
+
+        .breathing {
+            animation: breathe 12s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.4; filter: blur(5px); }
+            50% { transform: scale(2.2); opacity: 0.9; filter: blur(2px); }
+        }
+
+        .status {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 30px;
+            min-height: 1.5em;
+            transition: opacity 2s;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid #4facfe;
+            color: #4facfe;
+            padding: 20px 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 2px;
+            letter-spacing: 4px;
+            transition: 0.5s;
+        }
+
+        button:hover {
+            background: #4facfe;
+            color: white;
+            box-shadow: 0 0 30px rgba(79, 172, 254, 0.6);
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="aura">
+        <div id="ball" class="circle"></div>
+    </div>
+    <div id="ui">
+        <button onclick="startSession()">Iniciar Viaje (20 min aprox)</button>
+    </div>
+    <div id="status" class="status"></div>
+</div>
+
+<script>
+    const ball = document.getElementById('ball');
+    const status = document.getElementById('status');
+    const ui = document.getElementById('ui');
+
+    const script = [
+        { text: "Cierra los ojos y acomoda tu cuerpo. Deja que la gravedad haga su trabajo. Conviértete en nada. Sé nadie, en ningún lugar, en ningún tiempo.", pause: 8000 },
+        { text: "Ahora, pon tu atención en el espacio que ocupan tus sienes en el espacio. Siente el volumen que ocupan en la oscuridad.", pause: 8000 },
+        { text: "Siente el espacio que ocupa el interior de tu garganta. Siente el vacío y el volumen de espacio detrás de tus ojos.", pause: 10000 },
+        { text: "Lleva tu conciencia al espacio que ocupa tu pecho. Siente el espacio que rodea tu pecho en la inmensidad del vacío.", pause: 12000 },
+        { text: "Ahora, desplaza toda tu energía al centro de tu pecho, detrás de tu esternón. Pon toda tu atención en tu corazón.", pause: 8000 },
+        { text: "Comienza a respirar lenta y rítmicamente. Imagina que tu corazón respira. Inhala amor, exhala paz. Mantén el ritmo.", pause: 15000 },
+        { text: "Con cada inhalación, tu corazón se vuelve más coherente. Con cada exhalación, el sistema de supervivencia se disuelve. Estás a salvo.", pause: 15000 },
+        { text: "Ahora, evoca una emoción elevada. Gratitud. Siente gratitud por la vida. Siéntela en tu pecho como un calor que crece.", pause: 20000 },
+        { text: "Siente cómo esa gratitud envía una señal nueva a tus arterias. Visualiza tus vasos sanguíneos. Míralos abrirse. Míralos relajarse.", pause: 20000 },
+        { text: "Tu sangre es ahora un río de seda. Fluye sin esfuerzo. Sin resistencia. La presión baja porque la paz ha vuelto a tu interior.", pause: 20000 },
+        { text: "Estás reprogramando tu biología. Tus genes están escuchando. Ordena a tus células que vuelvan al equilibrio. Eres salud perfecta.", pause: 15000 },
+        { text: "Mantente en este vacío. En este estado de puro ser. Disfruta de la libertad de no tener que ser nadie, solo conciencia pura.", pause: 25000 },
+        { text: "Siente tu corazón latiendo en perfecta sincronía con el universo. Eres uno con la fuente de vida. Eres el creador de tu salud.", pause: 20000 },
+        { text: "La gratitud es el estado de recepción. Recibe tu nueva vida. Recibe tu nuevo cuerpo. Siéntelo como si ya fuera real.", pause: 20000 },
+        { text: "Lentamente, muy lentamente, regresa a tu cuerpo físico. Trae este orden y esta paz contigo al mundo de los sentidos.", pause: 15000 },
+        { text: "Cuando estés listo, abre los ojos. Un nuevo yo ha nacido.", pause: 5000 }
+    ];
+
+    function startSession() {
+        ui.classList.add('hidden');
+        ball.classList.add('breathing');
+        processSpeech(0);
+    }
+
+    function processSpeech(index) {
+        if (index >= script.length) {
+            status.innerText = "SESIÓN COMPLETADA";
+            ball.classList.remove('breathing');
+            return;
+        }
+
+        const msg = new SpeechSynthesisUtterance(script[index].text);
+        msg.lang = 'es-ES';
+        msg.rate = 0.7;  // Voz muy calmada
+        msg.pitch = 0.8; // Tono profundo
+
+        msg.onstart = () => { status.style.opacity = 1; status.innerText = "Respira..."; };
+        msg.onend = () => {
+            status.style.opacity = 0;
+            setTimeout(() => processSpeech(index + 1), script[index].pause);
+        };
+
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+</body>
+</html>
